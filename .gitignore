@@ -1,0 +1,7 @@
+# Ignorar archivos de credenciales locales
+/api/secret.php
+
+# Ignorar archivos temporales del sistema
+Thumbs.db
+ehthumbs.db
+Desktop.ini

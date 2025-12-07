@@ -1,0 +1,11 @@
+#Enlace al proyecto
+
+por ejemplo: https://tu-dominio.infinityfreeapp.com
+
+Credenciales de acceso a la aplicación web:
+
+  Usuario: administrador/admin
+  Contraseña: 123456789++
+
+  usuario: vendedor/juan
+    contraseña: juan123

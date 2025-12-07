@@ -1,0 +1,54 @@
+<?php
+// dashboard.php — versión mínima
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+session_start();
+
+// Si no hay sesión activa, redirigir al login
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit;
+}
+?>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — Mini PI</title>
+
+  <!-- Bootstrap y FontAwesome por CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h2 id="top-title">Dashboard</h2>
+      <div class="top-actions">
+        <span id="roleLabel">Role</span>
+        <button id="logoutBtn" class="btn small">Cerrar sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <!-- navegación renderizada por JS -->
+    </aside>
+
+    <section class="content" id="content">
+      <div id="viewRoot" class="view-root">
+        <!-- vistas dinámicas -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="api-client.js"></script>
+  <script src="Inicio.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+  <script src="dashboard-metrics.js"></script>
+</body>
+</html>

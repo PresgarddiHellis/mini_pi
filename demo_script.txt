@@ -1,0 +1,59 @@
+Demo video script - Mini PI (3-5 minutos)
+
+Duración objetivo: 4 minutos
+
+0:00 - 0:15  Introducción (voz + pantalla con portada)
+- Saludo rápido. Equipo y nombre del proyecto: "Mini PI - Inventario y ventas"
+- Qué muestra el video: demo rápido del CRUD, phpMyAdmin, explicación técnica y evidencias.
+
+0:15 - 0:40  Explicación del proyecto (pantalla con README o DOCUMENTATION_CENTER.html)
+- ¿Qué es? Sistema de inventario y ventas (catálogo, registro de ventas, usuarios)
+- Tablas usadas: `users`, `products`, `sales`, `password_resets`
+
+0:40 - 1:40  CRUD - Insertar registro (registrar-usuario o crear producto)
+- Abrir la interfaz (dashboard/inicio). Mostrar formulario "Agregar producto" o "Registrar usuario".
+- Rellenar un registro de ejemplo y hacer clic en "Guardar".
+- Mostrar respuesta de la aplicación (toast / mensaje JSON) y la tabla actualizada en la interfaz.
+
+1:40 - 2:20  CRUD - Editar registro
+- Seleccionar un registro existente y hacer clic en "Editar".
+- Modificar un campo (ej: nombre o precio) y guardar.
+- Mostrar cambios reflejados en la tabla.
+
+2:20 - 2:50  CRUD - Eliminar registro
+- Seleccionar un registro y eliminarlo.
+- Confirmación y ver que desaparece de la tabla.
+
+2:50 - 3:20  Mostrar BD en phpMyAdmin
+- Abrir phpMyAdmin (o export SQL). Mostrar la tabla `products` o `users` con los registros.
+- Mostrar estructura de la tabla (columnas, tipos) y un export SQL rápido.
+
+3:20 - 3:50  Explicación técnica breve (pantalla con los archivos en VSCode)
+- Flujo del CRUD: Formulario → PHP (ej: `registrar-usuario.php`) → MySQL (`conexion.php`) → respuesta → actualización en la página.
+- Archivos principales:
+  - `backend/conexion.php` : conexión a la BD (localhost / InfinityFree)
+  - `backend/registrar-usuario.php` : crea usuarios (POST)
+  - `backend/obtener-usuarios.php` : lista usuarios (GET)
+  - `backend/editar-usuario.php` : actualiza usuario (POST)
+  - `backend/eliminar-usuario.php` : elimina usuario (POST)
+
+3:50 - 4:00  Visual y cierre
+- Mencionar uso de Bootstrap para estilos y mejoras aplicadas.
+- Conclusión breve y despedida.
+
+Notas de narración (texto conciso por segmento):
+- Intro: "Hola, somos el equipo X y presentamos Mini PI, un sistema básico de inventario y ventas..."
+- CRUD Insert: "Aquí agregamos un producto con nombre X, cantidad Y y precio Z..."
+- Tech: "La conexión se realiza en `conexion.php` que detecta ambiente local o producción..."
+
+Checklist para la grabación:
+- Micrófono funcionando
+- Resolución 1280x720 o 1920x1080
+- Browser abierto en la vista del dashboard
+- PhpMyAdmin accesible
+- Mostrar VSCode con los archivos backend
+
+Consejos de edición:
+- Mantener cortes rápidos y enfocar en la acción (no es necesario mostrar cada validación)
+- Usar zoom en los fragmentos de código relevantes
+- Añadir subtítulos con las acciones realizadas (Insertar / Editar / Eliminar)

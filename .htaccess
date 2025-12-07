@@ -1,0 +1,64 @@
+# .htaccess - Apache configuration for proper file serving
+
+# Evitar que el servidor redirecione archivos estáticos a través de handlers
+<FilesMatch "\.(js|css|json|png|jpg|jpeg|gif|svg|ico|woff|woff2|ttf|eot)$">
+    # Permitir acceso directo sin redireccionamiento
+    <IfModule mod_rewrite.c>
+        RewriteEngine Off
+    </IfModule>
+</FilesMatch>
+
+# Establecer tipos MIME correctos
+<IfModule mod_mime.c>
+    AddType application/javascript js
+    AddType text/css css
+    AddType application/json json
+    AddType image/png png
+    AddType image/jpeg jpg jpeg
+    AddType image/gif gif
+    AddType image/svg+xml svg svgz
+    AddType application/font-woff woff
+    AddType application/font-woff2 woff2
+    AddType application/x-font-ttf ttf
+</IfModule>
+
+# Compresión GZIP para archivos estáticos
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE application/javascript text/css application/json
+</IfModule>
+
+# Cache control para archivos estáticos
+<FilesMatch "\.(js|css|png|jpg|jpeg|gif|svg|ico)$">
+    <IfModule mod_expires.c>
+        ExpiresActive On
+        ExpiresDefault "access plus 1 month"
+    </IfModule>
+</FilesMatch>
+
+# Permitir que archivos PHP se ejecuten normalmente
+<FilesMatch "\.(php)$">
+    <IfModule mod_rewrite.c>
+        RewriteEngine On
+    </IfModule>
+</FilesMatch>
+
+# Denegar acceso a archivos sensibles
+<FilesMatch "\.(secret|env|config|log|txt)$">
+    Deny from all
+</FilesMatch>
+
+# Security headers for dynamic responses and static files
+<IfModule mod_headers.c>
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    # Default API responses should not be cached by intermediaries
+    <FilesMatch "\.(php)$">
+        Header always set Cache-Control "no-cache, no-store, must-revalidate"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </FilesMatch>
+    # For HTML responses (frontend pages), encourage no-sniff as well
+    <FilesMatch "\.(html|php|htm)$">
+        Header always set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>
